@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>War Brokers 🚁 Massive Open-World FPS with Vehicles</title>
+    <meta name="description" content="Play War Brokers online! Experience massive open-world battles with tanks, helicopters, and trucks. Team-based FPS action in your browser."> 
+    <link rel="icon" type="image/x-icon" href="/warbrokers-favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <style>
+        /* Additional War Brokers specific styles */
+        .vehicle-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .vehicle-card {
+            background: linear-gradient(145deg, #1a2634, #0f1419);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #3a4a5a;
+        }
+        
+        .vehicle-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .vehicle-name {
+            color: #ffd966;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .battle-royale-badge {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 10px;">
+                    <rect x="2" y="6" width="20" height="12" rx="2" stroke="#e74c3c" stroke-width="2" fill="none"/>
+                    <circle cx="7" cy="12" r="2" fill="#e74c3c"/>
+                    <circle cx="17" cy="12" r="2" fill="#e74c3c"/>
+                    <path d="M12 6V2M12 18V22M8 6L6 3M16 6L18 3" stroke="#e74c3c" stroke-width="2"/>
+                </svg>
+                WAR BROKERS
+            </h1>
+            <p class="tagline">Massive Maps, Vehicles, and Intense Team Battles</p>
+        </header>
+        
+        <div class="game-container">
+            <iframe class="game-iframe" src="https://warbrokers.io" title="War Brokers Game" allowfullscreen></iframe>
+        </div>
+        
+        <div class="game-info-card">
+            <h2 class="info-title">Game Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 7H4C2.9 7 2 7.9 2 9V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V9C22 7.9 21.1 7 20 7Z" stroke="#e74c3c" stroke-width="2" fill="none"/>
+                            <path d="M16 7V5C16 3.9 15.1 3 14 3H10C8.9 3 8 3.9 8 5V7" stroke="#e74c3c" stroke-width="2"/>
+                            <circle cx="12" cy="13" r="2" fill="#e74c3c"/>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Developer</div>
+                        <div class="info-value">War Brokers Team</div>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="7" height="7" stroke="#f1faee" stroke-width="2" fill="none"/>
+                            <rect x="14" y="3" width="7" height="7" stroke="#f1faee" stroke-width="2" fill="none"/>
+                            <rect x="3" y="14" width="7" height="7" stroke="#f1faee" stroke-width="2" fill="none"/>
+                            <rect x="14" y="14" width="7" height="7" stroke="#f1faee" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Category</div>
+                        <div class="info-value">FPS, Battle Royale, Vehicles</div>
+                    </div>
+                </div>
+               
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="9" stroke="#e74c3c" stroke-width="2" fill="none"/>
+                            <path d="M12 6V12L16 14" stroke="#e74c3c" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Release Date</div>
+                        <div class="info-value">2018</div>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="3" width="20" height="14" rx="2" stroke="#f1faee" stroke-width="2" fill="none"/>
+                            <line x1="2" y1="17" x2="22" y2="17" stroke="#f1faee" stroke-width="2"/>
+                            <line x1="8" y1="17" x2="8" y2="21" stroke="#f1faee" stroke-width="2"/>
+                            <line x1="16" y1="17" x2="16" y2="21" stroke="#f1faee" stroke-width="2"/>
+                            <line x1="6" y1="21" x2="18" y2="21" stroke="#f1faee" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Platform</div>
+                        <div class="info-value">Browser, PC, Mobile</div>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 8C16 10.21 14.21 12 12 12C9.79 12 8 10.21 8 8C8 5.79 9.79 4 12 4C14.21 4 16 5.79 16 8Z" stroke="#ffc107" stroke-width="2" fill="none"/>
+                            <path d="M4 20C4 16.69 6.69 14 10 14H14C17.31 14 20 16.69 20 20V21H4V20Z" stroke="#ffc107" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Age Rating</div>
+                        <div class="info-value">Teen (13+)</div>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="9" cy="7" r="4" stroke="#e74c3c" stroke-width="2" fill="none"/>
+                            <circle cx="17" cy="11" r="3" stroke="#e74c3c" stroke-width="2" fill="none"/>
+                            <path d="M2 21C2 17.13 5.13 14 9 14C12.87 14 16 17.13 16 21" stroke="#e74c3c" stroke-width="2"/>
+                            <path d="M14 21C14 18.79 15.79 17 18 17C20.21 17 22 18.79 22 21" stroke="#e74c3c" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Players</div>
+                        <div class="info-value">Multiplayer (32 Players)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <article class="article-section">
+            <h2 id="about">About War Brokers</h2>
+            
+            <p>War Brokers is a massive open-world first-person shooter that combines traditional FPS combat with vehicle warfare. Unlike standard browser shooters, War Brokers features huge maps where you can drive tanks, fly helicopters, and operate trucks while engaging in team-based combat. The game offers both classic team deathmatch and full-scale battle royale modes.</p>
+            
+            <div class="battle-royale-badge">🔥 Now with FULL Battle Royale Mode! 🔥</div>
+            
+            <p>With its unique low-poly aesthetic but massive scale, War Brokers delivers an experience similar to AAA titles like Battlefield or PUBG, but directly in your browser. The game features multiple classes, a variety of weapons, and destructible environments that make every match unique.</p>
+
+            <!-- TABLE OF CONTENTS START -->
+            <div class="toc-box">
+                <div class="toc-header">
+                    <svg class="toc-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                    <span class="toc-title">Quick Navigation</span>
+                </div>
+                <ul class="toc-list">
+                    <li><a href="#about" class="toc-link">About War Brokers</a></li>
+                    <li><a href="#howtoplay" class="toc-link">How to Play</a></li>
+                    <li><a href="#vehicles" class="toc-link">Vehicles</a></li>
+                    <li><a href="#controls" class="toc-link">Controls</a></li>
+                    <li><a href="#classes" class="toc-link">Classes & Weapons</a></li>
+                    <li><a href="#modes" class="toc-link">Game Modes</a></li>
+                    <li><a href="#unblocked" class="toc-link">Play Unblocked</a></li>
+                    <li><a href="#faq" class="toc-link">FAQs</a></li>
+                    <li><a href="#similar" class="toc-link">Similar Games</a></li>
+                </ul>
+            </div>
+            <!-- TABLE OF CONTENTS END -->
+            
+            <h3 id="howtoplay">How to Play War Brokers</h3>
+            <p>War Brokers combines ground combat with vehicle warfare. Here's how to get started:</p>
+            
+            <div class="steps-container">
+                <div class="step-card">
+                    <span class="step-number">01</span>
+                    <h4>Choose Your Class</h4>
+                    <p>Select from Assault, Heavy, Sniper, or Medic. Each has unique weapons and abilities.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">02</span>
+                    <h4>Find Vehicles</h4>
+                    <p>Look for tanks, helicopters, jeeps, and trucks scattered across the massive maps.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">03</span>
+                    <h4>Team Up or Go Solo</h4>
+                    <p>Join a squad in team modes or fight alone in Battle Royale. Communication is key!</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">04</span>
+                    <h4>Capture & Eliminate</h4>
+                    <p>Secure objectives, eliminate enemy players, and destroy enemy vehicles to win.</p>
+                </div>
+            </div>
+            
+            <h3 id="vehicles">Vehicles Showcase</h3>
+            <p>War Brokers features one of the most extensive vehicle systems in any browser game:</p>
+            
+            <div class="vehicle-showcase">
+                <div class="vehicle-card">
+                    <div class="vehicle-icon">🚁</div>
+                    <div class="vehicle-name">Attack Helicopter</div>
+                    <p>Air superiority with rockets and machine guns</p>
+                </div>
+                <div class="vehicle-card">
+                    <div class="vehicle-icon">🚜</div>
+                    <div class="vehicle-name">Tank</div>
+                    <p>Heavy armor with devastating cannon fire</p>
+                </div>
+                <div class="vehicle-card">
+                    <div class="vehicle-icon">🚙</div>
+                    <div class="vehicle-name">Jeep</div>
+                    <p>Fast transport with mounted machine gun</p>
+                </div>
+                <div class="vehicle-card">
+                    <div class="vehicle-icon">🚛</div>
+                    <div class="vehicle-name">Supply Truck</div>
+                    <p>Carry resources and team supplies</p>
+                </div>
+            </div>
+           
+            <h3 id="controls">Controls & Keybinds</h3>
+            <p>War Brokers has comprehensive controls for both infantry and vehicles:</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>🏃 Infantry</h4>
+                    <ul style="list-style: none; margin: 0; padding: 0;">
+                        <li style="margin-bottom: 8px;"><strong style="color: #e74c3c;">W, A, S, D</strong> : Move</li>
+                        <li style="margin-bottom: 8px;"><strong style="color: #e74c3c;">Space</strong> : Jump</li>
+                        <li style="margin-bottom: 8px;"><strong style="color: #e74c3c;">Ctrl</strong> : Crouch</li>
+                        <li style="margin-bottom: 8px;"><strong style="color: #e74c3c;">Shift</strong> : Sprint</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>⚔️ Combat</h4>
+                    <ul style="list-style: none; margin: 0; padding: 0;">
+                        <li style="margin-bottom: 8px;"><strong style="color: #e74c3c;">LMB</strong> : Fire Weapon</li>
+                        <li style="margin-bottom: 8px;"><strong style="color: #e74c3c;">RMB</strong> : Aim Down Sights</li>
+                        <li style="margin-bottom: 8px;"><strong style="color: #e74c3c;">R</strong> : Reload</li>
+                        <li style="margin-bottom: 8px;"><strong style="color: #e74c3c;">G</strong> : Throw Grenade</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🚁 Vehicles</h4>
+                    <ul style="list-style: none; margin: 0; padding: 0;">
+                        <li style="margin-bottom: 8px;"><strong style="color: #e74c3c;">E</strong> : Enter/Exit Vehicle</li>
+                        <li style="margin-bottom: 8px;"><strong style="color: #e74c3c;">WASD</strong> : Drive/Fly</li>
+                        <li style="margin-bottom: 8px;"><strong style="color: #e74c3c;">Mouse</strong> : Aim Vehicle Weapons</li>
+                        <li style="margin-bottom: 8px;"><strong style="color: #e74c3c;">Space</strong> : Helicopter Lift</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3 id="classes">Classes & Weapons</h3>
+            <p>Choose your playstyle with distinct classes:</p>
+            <ul>
+                <li><strong>Assault:</strong> All-around soldier with assault rifle and frag grenades. Best for beginners.</li>
+                <li><strong>Heavy:</strong> LMG user with extra health. Can suppress enemies and take more damage.</li>
+                <li><strong>Sniper:</strong> Long-range specialist with bolt-action rifle. Perfect for picking off enemies from distance.</li>
+                <li><strong>Medic:</strong> SMG user with healing abilities. Keep your team alive and capture objectives.</li>
+            </ul>
+            
+            <h3 id="modes">Game Modes</h3>
+            <ul>
+                <li><strong>Battle Royale:</strong> 32 players fight until one remains. Find weapons, vehicles, and supplies across a massive map.</li>
+                <li><strong>Team Deathmatch:</strong> Classic team-based combat. First team to reach kill limit wins.</li>
+                <li><strong>Capture the Flag:</strong> Infiltrate enemy base, grab their flag, and return it to yours.</li>
+                <li><strong>Domination:</strong> Control key points on the map to earn points for your team.</li>
+                <li><strong>Vehicle Warfare:</strong> Special mode focused on tank and helicopter combat.</li>
+            </ul>
+
+            <!-- UNBLOCKED SECTION START -->
+            <h3 id="unblocked">Play War Brokers Unblocked Here</h3>
+            <p>War Brokers is often restricted on school or work networks. Our site provides direct, unblocked access to the full game.</p>
+            
+            <div class="tips-box">
+                <h4>Why Play on Our Site?</h4>
+                <p>We provide optimized connections to War Brokers servers for the best performance and accessibility.</p>
+                <div class="feature-list-check">
+                    <div class="check-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        School/Work Safe
+                    </div>
+                    <div class="check-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        No Downloads
+                    </div>
+                    <div class="check-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Secure Connection
+                    </div>
+                    <div class="check-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Optimized Performance
+                    </div>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.9em; text-align: center;"><strong>Start playing instantly in the window above!</strong></p>
+            </div>
+            <!-- UNBLOCKED SECTION END -->
+            
+            <h3 id="faq">Frequently Asked Questions (FAQs)</h3>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h4>Q: Is War Brokers free to play?</h4>
+                    <p><strong>A:</strong> Yes, War Brokers is completely free to play in your browser with optional cosmetic purchases.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>Q: Can I play War Brokers on mobile?</h4>
+                    <p><strong>A:</strong> Yes! War Brokers has mobile support and can be played on smartphones and tablets.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>Q: How do I get vehicles?</h4>
+                    <p><strong>A:</strong> Vehicles spawn at specific locations on each map. Look for the vehicle icons on the minimap.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>Q: Does War Brokers have controller support?</h4>
+                    <p><strong>A:</strong> Yes, War Brokers supports game controllers for a more console-like experience.</p>
+                </div>
+            </div>
+            
+            <h3 id="safety">Is War Brokers Safe For Kids?</h3>
+            
+            <div class="safety-section">
+                <p>War Brokers features military combat but maintains a cartoonish, low-poly art style.</p>
+                <div class="safety-points">
+                    <h4>Parental Guide:</h4>
+                    <ul>
+                        <li><strong>Violence:</strong> Combat is present but stylized with no blood or gore. Defeated players disappear.</li>
+                        <li><strong>Chat:</strong> Text chat is available. Consider supervising younger players.</li>
+                        <li><strong>In-game purchases:</strong> Optional cosmetics available but not required for gameplay.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3 id="similar">Similar Games You Might Enjoy</h3>
+            
+            <div class="similar-games-grid">
+                <div class="game-card">
+                   <a href="/game/venge-io/">
+                        <h4>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;">
+                            <rect x="4" y="4" width="16" height="16" rx="2" stroke="#f1faee" stroke-width="2" fill="none"/>
+                            <path d="M16 8L8 16" stroke="#f1faee" stroke-width="2"/>
+                        </svg>
+                        Venge.io
+                    </h4>
+                    <p>Fast-paced ability-based shooter with unique card system.</p>
+                   </a>
+                </div>
+                
+                <div class="game-card">
+                   <a href="/game/shell-shockers/"> 
+                        <h4>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;">
+                            <rect x="2" y="6" width="20" height="12" rx="2" stroke="#f1faee" stroke-width="2" fill="none"/>
+                            <circle cx="19" cy="12" r="1.5" fill="#f1faee"/>
+                        </svg>
+                        Shell Shockers
+                    </h4>
+                    <p>Unique egg-themed shooter with fun weapons.</p>
+                   </a>
+                </div>
+                
+                <div class="game-card">
+                    <a href="/game/deadshot-io/">   
+                    <h4>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;">
+                            <circle cx="12" cy="12" r="9" stroke="#f1faee" stroke-width="2" fill="none"/>
+                            <circle cx="12" cy="12" r="3" fill="#f1faee"/>
+                        </svg>
+                        Deadshot.io
+                    </h4>
+                    <p>Precision aiming and quick reflex shooter.</p>
+                    </a>
+                </div>
+                
+                <div class="game-card">
+                    <a href="/game/krunker-io/">
+                        <h4>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;">
+                                <path d="M2 12L12 22L22 12L12 2L2 12Z" stroke="#f1faee" stroke-width="2" fill="none"/>
+                            </svg>
+                            Krunker.io
+                        </h4>
+                        <p>Popular pixel-art FPS with fast movement.</p>
+                    </a>
+                </div>
+                
+                <div class="game-card">
+                    <a href="/game/bullet-force/">
+                        <h4>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;">
+                            <circle cx="12" cy="12" r="9" stroke="#f1faee" stroke-width="2" fill="none"/>
+                            <circle cx="12" cy="12" r="3" fill="#f1faee"/>
+                        </svg>
+                        Bullet Force
+                    </h4>
+                    <p>Realistic military FPS with detailed graphics.</p>
+                    </a>
+                </div>
+
+                <div class="game-card">
+                    <a href="/game/combat-reloaded/">
+                        <h4>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#f1faee" stroke-width="2" fill="none"/>
+                        </svg>
+                        Combat Reloaded
+                    </h4>
+                    <p>Classic shooter with map editor.</p>
+                    </a>
+                </div>
+            </div>
+            
+            <h3 id="conclusion">Conclusion</h3>
+            
+            <p>War Brokers stands alone in the browser gaming space by offering a truly massive-scale combat experience. The addition of vehicles, huge maps, and multiple game modes including Battle Royale makes it feel like a AAA title that happens to run in your browser. Whether you prefer infantry combat, piloting helicopters, or commanding tanks, War Brokers has something for every FPS fan.</p>
+            
+            <p>With regular updates, a active community, and cross-platform support, War Brokers continues to grow and improve. Jump into the battlefield above and experience the ultimate browser-based military shooter!</p>
+        
+             <div class="media-section">
+                <div class="video-container">
+                    <h3>Watch Gameplay</h3>
+                    <div class="youtube-wrapper">
+                        <iframe width="100%" height="500" src="https://www.youtube.com/embed/SbfS7o4q9Qw" title="War Brokers Gameplay" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <p class="video-caption">Experience massive battles with tanks, helicopters, and infantry!</p>
+                </div>
+                
+                <div class="thumbnail-container">
+                    <h3>Game Screenshot</h3>
+                    <img src="/images/war-brokers-thumbnail.png" alt="War Brokers Game Thumbnail" onerror="this.style.display='none'">
+                    <div class="placeholder-image" style="background: linear-gradient(135deg, #2c3e50, #34495e); height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2em;">
+                        🚁 War Brokers - Massive Open World Battlefield 🚁
+                    </div>
+                    <p class="thumbnail-caption">Large-scale warfare with vehicles and multiple classes</p>
+                </div>
+            </div>
+        </article>
+        
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2024 War Brokers Game Page | Created for gaming enthusiasts</p>
+                <div class="footer-links">
+                    <a href="/privacy">Privacy Policy</a>
+                    <span class="separator">|</span>
+                    <a href="/terms">Terms of Use</a>
+                    <span class="separator">|</span>
+                    <a href="/contact">Contact</a>
+                </div>
+                <p class="disclaimer">This is an unofficial fan page. War Brokers and all related content are property of their respective owners.</p>
+            </div>
+        </footer>
+    </div>
+    <script src="/js/main.js"></script>
+</body>
+</html>
